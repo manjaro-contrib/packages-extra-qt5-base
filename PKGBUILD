@@ -2,13 +2,14 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
+
 pkgbase=qt5-base
 pkgname=(qt5-base qt5-xcb-private-headers)
-_qtver=5.12.4
+_qtver=5.13.0
 pkgver=${_qtver/-/}
-pkgrel=2.1
+pkgrel=7.1
 arch=('x86_64')
-url='http://qt-project.org/'
+url='https://www.qt.io'
 license=('GPL3' 'LGPL3' 'FDL' 'custom')
 pkgdesc='A cross-platform application and UI framework'
 depends=('libjpeg-turbo' 'xcb-util-keysyms' 'xcb-util-renderutil' 'libgl' 'fontconfig' 'xdg-utils'
@@ -29,10 +30,12 @@ groups=('qt' 'qt5')
 _pkgfqn="${pkgbase/5-/}-everywhere-src-${_qtver}"
 source=("https://download.qt.io/official_releases/qt/${pkgver%.*}/${_qtver}/submodules/${_pkgfqn}.tar.xz"
         qtbase-qxcbwindow.patch::"https://code.qt.io/cgit/qt/qtbase.git/patch/?id=0c183117"
-        qtbug-76440.patch::"https://code.qt.io/cgit/qt/qtbase.git/patch/?id=6d61b10")
-sha256sums=('20fbc7efa54ff7db9552a7a2cdf9047b80253c1933c834f35b0bc5c1ae021195'
+        qtbase-zlib-compression.patch::"https://code.qt.io/cgit/qt/qtbase.git/patch/?id=cbdc9a77"
+        virtualbox-focus.patch)
+sha256sums=('ff6964b3b528cd3b1d21bcf3470006e8e5cbe69591923f982871d886ea0488fe'
             '51878fdf91d3f191fb4e19cd9ec3fc4c564bbf1eabe92802b40db2ec8ad1d646'
-            '0b0bfa3490098a3e195517b68d8b602f79be4170428f882e4a7583302d4be463')
+            '9300d8ab7abe4145e92eea75178a26ad3d5a71b0646665c3776ca2c375dd1233'
+            '21c4acce7a789cd0e1e67aca76cf15f536ae8e30ef711a434cfe7ec377556f06')
 
 prepare() {
   cd ${_pkgfqn}
@@ -45,7 +48,8 @@ prepare() {
     mkspecs/common/g++-unix.conf
 
   patch -p1 -i ../qtbase-qxcbwindow.patch # Fix NVIDIA freeze
-  patch -p1 -i ../qtbug-76440.patch # Fix crashes on multi-screen systems
+  patch -p1 -i ../qtbase-zlib-compression.patch # Change the default compression back to zlib for backwards compatibility
+  patch -p1 -i ../virtualbox-focus.patch # Fix virtualbox constantly stealing focus https://bugreports.qt.io/browse/QTBUG-76742
 }
 
 build() {
@@ -62,20 +66,21 @@ build() {
     -plugin-sql-{psql,mysql,sqlite,odbc,ibase} \
     -system-sqlite \
     -openssl-linked \
-    -no-feature-statx \
     -nomake examples \
+    -no-feature-statx \
     -no-rpath \
     -optimized-qmake \
     -dbus-linked \
     -system-harfbuzz \
     -journald \
+    -no-mimetype-database \
     -no-use-gold-linker \
     -reduce-relocations
   make
 }
 
 package_qt5-base() {
-  pkgdesc='A cross-platform application and UI framework (Manjaro Overlay Package)'
+  pkgdesc='A cross-platform application and UI framework'
 
   cd ${_pkgfqn}
   make INSTALL_ROOT="${pkgdir}" install
@@ -97,7 +102,7 @@ package_qt5-base() {
 }
 
 package_qt5-xcb-private-headers() {
-  pkgdesc='Private headers for Qt5 Xcb (Manjaro Overlay Package)'
+  pkgdesc='Private headers for Qt5 Xcb'
 
   depends=("qt5-base=$pkgver")
   optdepends=()
