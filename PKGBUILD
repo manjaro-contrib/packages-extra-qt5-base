@@ -6,7 +6,7 @@ pkgbase=qt5-base
 pkgname=(qt5-base qt5-xcb-private-headers)
 _qtver=5.14.0
 pkgver=${_qtver/-/}
-pkgrel=1
+pkgrel=1.1
 arch=('x86_64')
 url='https://www.qt.io'
 license=('GPL3' 'LGPL3' 'FDL' 'custom')
@@ -28,8 +28,10 @@ optdepends=('qt5-svg: to use SVG icon themes'
 conflicts=('qtchooser')
 groups=('qt' 'qt5')
 _pkgfqn="${pkgbase/5-/}-everywhere-src-${_qtver}"
-source=("https://download.qt.io/official_releases/qt/${pkgver%.*}/${_qtver}/submodules/${_pkgfqn}.tar.xz")
-sha256sums=('4ef921c0f208a1624439801da8b3f4344a3793b660ce1095f2b7f5c4246b9463')
+source=("https://download.qt.io/official_releases/qt/${pkgver%.*}/${_qtver}/submodules/${_pkgfqn}.tar.xz"
+        'qhighdpiscaling.patch::https://codereview.qt-project.org/gitweb?p=qt/qtbase.git;a=blobdiff_plain;f=src/gui/kernel/qhighdpiscaling.cpp;h=671c2d93ef6d93e88c45fea4e25e9a1096402850;hp=fde6bb0180b541882cb909ed46dc342a026fa13a;hb=b31852c4caa36cc564e25adbdacfa534e1dfe7c0;hpb=06a7da3c3d9654748e21efff72db6f85c319ea43')
+sha256sums=('4ef921c0f208a1624439801da8b3f4344a3793b660ce1095f2b7f5c4246b9463'
+            'ac40ad9e0350715a5236aa732d3d4c73676b63d665d023b2a4adea22ff31c812')
 
 prepare() {
   cd ${_pkgfqn}
@@ -40,6 +42,8 @@ prepare() {
     mkspecs/common/gcc-base.conf
   sed -i -e "s|^\(QMAKE_LFLAGS_RELEASE.*\)|\1 ${LDFLAGS}|" \
     mkspecs/common/g++-unix.conf
+
+  patch -p1 -i ../qhighdpiscaling.patch
 }
 
 build() {
