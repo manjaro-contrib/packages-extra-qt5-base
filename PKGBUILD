@@ -7,9 +7,9 @@
 
 pkgbase=qt5-base
 pkgname=(qt5-base qt5-xcb-private-headers)
-pkgver=5.15.2+kde+r177
+pkgver=5.15.2+kde+r183
 pkgrel=1
-_commit=478b5c9f21e77af00134f0f1fc6c638993033252
+_commit=bf93934d093ffda7bda4f9260a83261ee498b927
 arch=('x86_64')
 url='https://www.qt.io'
 license=('GPL3' 'LGPL3' 'FDL' 'custom')
