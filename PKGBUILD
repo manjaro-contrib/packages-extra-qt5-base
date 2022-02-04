@@ -6,9 +6,9 @@
 
 pkgbase=qt5-base
 pkgname=(qt5-base qt5-xcb-private-headers)
-pkgver=5.15.2+kde+r294
-pkgrel=1
-_commit=366350c2e4a7eccbda0f3936e69c6b9c4fa28f55
+pkgver=5.15.2+kde+r296
+pkgrel=2
+_commit=53a047c212af7fbded6505651f648172f9d7a34d
 arch=('x86_64')
 url='https://www.qt.io'
 license=('GPL3' 'LGPL3' 'FDL' 'custom')
@@ -30,7 +30,7 @@ optdepends=('qt5-svg: to use SVG icon themes'
             'perl: for fixqt4headers and syncqt')
 conflicts=('qtchooser')
 groups=('qt' 'qt5')
-options=('lto')
+options=('lto' 'debug')
 _pkgfqn=qtbase
 source=(git+https://invent.kde.org/qt/qt/$_pkgfqn#commit=$_commit
         qt5-base-cflags.patch
