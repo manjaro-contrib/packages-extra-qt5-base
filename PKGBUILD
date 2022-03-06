@@ -6,6 +6,7 @@
 
 pkgbase=qt5-base
 pkgname=(qt5-base qt5-xcb-private-headers)
+_basever=5.15.3
 pkgver=5.15.3+kde+r132
 pkgrel=1
 _commit=e6c19422a25890b5e9a728f4acb9166a6a11527e
