@@ -7,9 +7,9 @@
 pkgbase=qt5-base
 pkgname=(qt5-base qt5-xcb-private-headers)
 _basever=5.15.4
-pkgver=5.15.4+kde+r135
+pkgver=5.15.4+kde+r139
 pkgrel=1
-_commit=e0a15c11b853954d4189b2e30aa2450184de0987
+_commit=2ffb7ad8a1079a0444b9c72affe3d19b089b60de
 arch=('x86_64')
 url='https://www.qt.io'
 license=('GPL3' 'LGPL3' 'FDL' 'custom')
@@ -47,7 +47,6 @@ pkgver() {
 
 prepare() {
   cd ${_pkgfqn}
-
   patch -p1 < ../qmake-cflags.patch # Use system CFLAGS in qmake
   patch -p1 < ../qmake-config.patch # Don't strip binaries with qmake and use -ltcg, cf. QTBUG-73834
 }
